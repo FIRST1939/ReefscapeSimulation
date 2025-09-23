@@ -101,15 +101,17 @@ public class EndEffector extends SubsystemBase {
         return sysIdRoutine.dynamic(SysIdRoutine.Direction.kReverse);
     }
 
+    private double lastCoralIntakeSetpoint = 0.0;
+
     public void setCoralIntakeVelocity (double velocity) {
 
-        this.io.setCoralIntakeControllerReference(
-            velocity,
-            coralIntakeFeedforward.calculate(
-                (this.inputs.coralIntakePosition), 
-                (this.inputs.coralIntakeVelocity)
-            )
+        double ff = coralIntakeFeedforward.calculateWithVelocities(
+            lastCoralIntakeSetpoint,
+            velocity
         );
-    }
+            this.io.setCoralIntakeControllerReference(velocity, ff);
 
+            lastCoralIntakeSetpoint = velocity;
+
+    }
 }

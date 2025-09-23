@@ -89,7 +89,7 @@ public class Elevator extends SubsystemBase {
     }
         */
 
-        public void setElevatorVelocity (double velocity) {
+        //public void setElevatorVelocity (double velocity) {
 
             /*this.io.setCoralIntakeControllerReference(
                 velocity,

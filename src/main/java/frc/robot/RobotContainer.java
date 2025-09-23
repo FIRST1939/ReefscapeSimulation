@@ -5,6 +5,7 @@
 package frc.robot;
 import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.button.CommandPS4Controller;
+import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import frc.robot.commands.swerve.Drive;
 import frc.robot.commands.swerve.ZeroGyro;
 import org.ironmaple.simulation.SimulatedArena;
@@ -14,6 +15,7 @@ import edu.wpi.first.math.geometry.Pose3d;
 import edu.wpi.first.math.geometry.Rotation3d;
 import edu.wpi.first.math.util.Units;
 import edu.wpi.first.wpilibj.RobotBase;
+import edu.wpi.first.wpilibj.XboxController;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import frc.robot.commands.ConfirmAlliance;
 import frc.robot.commands.end_effector.SetCoralIntakeVelocity;
@@ -38,8 +40,8 @@ import frc.robot.util.SetPointConstants;
 
 public class RobotContainer {
 
-    private final CommandPS4Controller driver = new CommandPS4Controller(0);
-    private final CommandPS4Controller operator = new CommandPS4Controller(1);
+    private final CommandXboxController driver = new CommandXboxController(0);
+    private final CommandXboxController operator = new CommandXboxController(1);
 
     private final Swerve swerve = new Swerve();
     private final Elevator elevator;
@@ -89,13 +91,12 @@ public class RobotContainer {
                 () -> -driver.getRightX()
             )
         );
-            operator.square().whileTrue(endEffector.sysIdQuasistaticForward());
-            operator.circle().whileTrue(endEffector.sysIdQuasistaticReverse());
-            operator.triangle().whileTrue(endEffector.sysIdDynamicForward());
-            operator.cross().whileTrue(endEffector.sysIdDynamicReverse());
-            operator.L1().whileTrue(new SetAlgaeWristPosition(this.endEffector, 0));
-            operator.R1().whileTrue(new SetCoralIntakeVelocity(this.endEffector, 5.0));
-
+            operator.x().whileTrue(endEffector.sysIdQuasistaticForward());
+            operator.y().whileTrue(endEffector.sysIdQuasistaticReverse());
+            operator.b().whileTrue(endEffector.sysIdDynamicForward());
+            operator.a().whileTrue(endEffector.sysIdDynamicReverse());
+            operator.leftBumper().whileTrue(new SetAlgaeWristPosition(this.endEffector, 0));
+            operator.rightBumper().whileTrue(new SetCoralIntakeVelocity(this.endEffector, 5.0));
         
     }
     

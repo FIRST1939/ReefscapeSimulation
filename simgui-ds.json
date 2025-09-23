@@ -1,9 +1,4 @@
 {
-  "Keyboard 0 Settings": {
-    "window": {
-      "visible": true
-    }
-  },
   "keyboardJoysticks": [
     {
       "axisConfig": [
@@ -102,9 +97,8 @@
     }
   ],
   "robotJoysticks": [
-    {},
     {
-      "guid": "030000004c050000c405000000000000"
+      "guid": "030000005e040000120b000009050000"
     }
   ]
 }

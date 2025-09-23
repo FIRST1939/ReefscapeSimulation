@@ -126,7 +126,7 @@ public class GamePieceSim extends SubsystemBase {
             }
         }
 
-        List<Pose3d> coral = SimulatedArena.getInstance().getGamePiecesByType("Coral");
+        List<Pose3d> coral = SimulatedArena.getInstance().getGamePiecesPosesByType("Coral");
 
         if (this.coralStatus != null) {
             
