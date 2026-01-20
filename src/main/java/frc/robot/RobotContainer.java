@@ -91,12 +91,8 @@ public class RobotContainer {
                 () -> -driver.getRightX()
             )
         );
-            operator.x().whileTrue(endEffector.sysIdQuasistaticForward());
-            operator.y().whileTrue(endEffector.sysIdQuasistaticReverse());
-            operator.b().whileTrue(endEffector.sysIdDynamicForward());
-            operator.a().whileTrue(endEffector.sysIdDynamicReverse());
-            operator.leftBumper().whileTrue(new SetAlgaeWristPosition(this.endEffector, 0));
-            operator.rightBumper().whileTrue(new SetCoralIntakeVelocity(this.endEffector, 5.0));
+            operator.x().whileTrue(new SetAlgaeWristPosition(this.endEffector, 0));
+            operator.y().whileTrue(new SetCoralIntakeVelocity(this.endEffector, 5.0));
         
     }
     
